@@ -18,6 +18,7 @@ import Cedar.Spec
 import Cedar.Thm.Authorization.Evaluator
 import Cedar.Thm.Data
 import Cedar.Thm.Validation.Typechecker.BinaryApp -- mapM'_asEntityUID_eq_entities
+import Crush
 
 /-!
 This file contains useful lemmas about the `Authorizer` functions.
@@ -45,11 +46,10 @@ theorem if_hasError_then_exists_error {policy : Policy} {request : Request} {ent
   hasError policy request entities →
   ∃ err, evaluate policy.toExpr request entities = .error err
 := by
-  intro h₁
-  unfold hasError at h₁
-  split at h₁
-  · simp at h₁
-  · rename_i err _ ; exists err
+  set_option crush.trust "reconstruct" in
+  intro h
+  unfold hasError at h
+  split at h <;> crush
 
 theorem satisfiedPolicies_order_and_dup_independent {policies₁ policies₂ : Policies} (effect : Effect) (request : Request) (entities : Entities) :
   policies₁ ≡ policies₂ →

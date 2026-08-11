@@ -16,6 +16,7 @@
 
 import Cedar.Slice.PolicySlice
 import Cedar.Thm.Authorization.Authorizer
+import Crush
 
 /-! This file contains definitions relevant to slicing. -/
 
@@ -40,15 +41,9 @@ theorem sound_slice_transitive :
   IsSoundPolicySlice r es slice₂ slice₁ →
   IsSoundPolicySlice r es slice₂ ps
 := by
-  intro ⟨h_slice₁_sub, h_slice₁_sound⟩ ⟨h_slice₂_sub, h_slice₂_sound⟩
-  constructor
-  · exact List.Subset.trans h_slice₂_sub h_slice₁_sub
-  · intro p h_mem_ps h_mem_slice₂
-    by_cases h_mem_slice₁ : p ∈ slice₁
-    case pos =>
-      exact h_slice₂_sound p h_mem_slice₁ h_mem_slice₂
-    case neg =>
-      exact h_slice₁_sound p h_mem_ps h_mem_slice₁
+  set_option crush.trust "reconstruct" in
+  simp only [IsSoundPolicySlice, List.subset_def]
+  crush
 
 /--
 Alternate definition of soundness for policy slicing. Rather than showing

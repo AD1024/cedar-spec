@@ -18,9 +18,10 @@ import Lake
 open Lake DSL
 
 meta if get_config? env = some "dev" then -- dev is so not everyone has to build it
-require "leanprover" / "doc-gen4" @ git "v4.31.0"
+require "leanprover" / "doc-gen4" @ git "v4.32.2"
 
-require "leanprover-community" / "batteries" @ git "v4.31.0"
+require "leanprover-community" / "batteries" @ git "v4.32.2"
+require crush from git "https://github.com/AD1024/lean-crush.git" @ "main"
 
 package Cedar
 
@@ -52,6 +53,8 @@ lean_lib CedarProto where
 
 lean_lib CedarFFI where
   defaultFacets := #[LeanLib.staticFacet]
+
+lean_lib CedarCrushCaseStudy
 
 lean_exe CedarUnitTests where
   root := `UnitTest.Main

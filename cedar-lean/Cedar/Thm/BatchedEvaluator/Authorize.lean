@@ -6,6 +6,7 @@ import Cedar.Thm.Validation
 import Cedar.Thm.TPE
 import Cedar.Thm.Authorization
 import Cedar.Thm.BatchedEvaluator.Common
+import Crush
 
 /-!
 Soundness of batched authorization: if the batched authorizer reaches a
@@ -25,9 +26,10 @@ theorem evaluatePolicy_ok_implies_env_some {schema : Schema} {p : Policy}
   evaluatePolicy schema p preq pes = .ok r →
   ∃ env, schema.environment? preq.principal.ty preq.resource.ty preq.action = .some env
 := by
+  set_option crush.trust "reconstruct" in
   intro h
   simp only [evaluatePolicy] at h
-  split at h <;> grind
+  split at h <;> crush
 
 private theorem requestIsValid_asPartialRequest_eq {env : TypeEnv} {req : Request} :
   requestIsValid env req.asPartialRequest = instanceOfRequestType req env
